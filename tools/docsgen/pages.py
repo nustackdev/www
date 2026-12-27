@@ -83,20 +83,17 @@ held in the one place nobody reads.
 FABRICS = (
     "nustd.kv",
     "nustd.ui",
-    "nustd.cluster",
     "nustd.llm",
     "nu.mem",
     "nustd.proxy",
     "nustd.http",
     "nustd.service",
-    "nustd.cc",
-    "nustd.mp",
 )
-"""The ten fabric modules that are load-bearing outside the docs tree.
+"""The fabric modules that are load-bearing outside the docs tree.
 
 The fabric table on ``docs/content/nu/index.mdx`` links each one's reference
 page by hand, at its distribution's ``ref`` plus the module path below the
-import root. Path mirroring produces all ten on its own, so this is not a map,
+import root. Path mirroring produces all of them on its own, so this is not a map,
 it is an assertion: ``discover.check_fabrics`` refuses to generate the day one
 of them moves.
 """

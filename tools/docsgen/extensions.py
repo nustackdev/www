@@ -50,7 +50,7 @@ def files() -> dict[str, str]:
         out[f"{spec.ref}/snippets.md"] = _catalogue(
             "Snippets",
             "What `/` inserts. Grouped as the menu groups them.",
-            extension.snippets,
+            extension.cells,
             homes,
             _snippet_facts,
         )
@@ -66,7 +66,7 @@ def _index(spec: Ext, package: ModuleType, extension: Any) -> str:
     lines += [text(package.__doc__ or ""), ""]
     rows = [
         (f"[Planes]({spec.url}/planes)", str(len(extension.planes)), "What `+` creates."),
-        (f"[Snippets]({spec.url}/snippets)", str(len(extension.snippets)), "What `/` inserts."),
+        (f"[Snippets]({spec.url}/snippets)", str(len(extension.cells)), "What `/` inserts."),
     ]
     lines += _table(("Page", "Count", "What"), rows)
     return _join(lines)
@@ -101,19 +101,11 @@ def _entry(spec: Any, home: str, facts) -> list[str]:
 
 
 def _plane_facts(spec: Any) -> list[str]:
-    out = [f"`{spec.name}`", f"backend `{spec.backend}`"]
-    if spec.cells:
-        out.append("cells " + ", ".join(f"`{name}`" for name, _ in spec.cells))
-    if spec.children:
-        out.append("seeds " + ", ".join(f"`{c.name}`" for c in spec.children))
-    return out
+    return [f"`{spec.name}`"]
 
 
 def _snippet_facts(spec: Any) -> list[str]:
-    out = [f"`{spec.name}`"]
-    if spec.search is not None:
-        out.append("searchable")
-    return out
+    return [f"`{spec.name}`"]
 
 
 # --- lookups --------------------------------------------------------------

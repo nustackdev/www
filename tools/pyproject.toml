@@ -5,20 +5,29 @@ build-backend = "hatchling.build"
 [project]
 name = "nustack-docsgen"
 version = "0.1.0"
-description = "Generates the reference docs from nu.inspect."
+description = "Generates the reference docs from the code."
 requires-python = ">=3.11"
 dependencies = [
-    "nucore==0.6.3",
-    "nustd[all]==0.6.3",
-    "nuspace==0.5.3",
-    "nuverse==0.3.2",
+    "nucore==0.10.1",
+    "nustd[all]==0.10.1",
+    "nuspace==0.9.1",
+    "nuverse==0.4.0",
 ]
+
+[dependency-groups]
+dev = ["pytest>=7.0.0"]
 
 [project.scripts]
 docsgen = "docsgen.__main__:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["docsgen"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# `tests/_lib` holds `_support`, the small app the tests look up by dotted path.
+pythonpath = ["tests/_lib"]
+addopts = ["--import-mode=importlib"]
 
 [tool.ruff]
 line-length = 100

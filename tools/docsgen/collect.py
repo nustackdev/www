@@ -1,4 +1,4 @@
-"""Node in, Page out. Every fact comes off a nu.inspect record."""
+"""Node in, Page out. Every fact comes off a docsgen.inspect record."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import importlib
 import sys
 from typing import Any
 
-from nu.inspect import BuilderRecord, InteractionRecord, parse_module
+from docsgen.inspect import BuilderRecord, InteractionRecord, parse_module
 
 from .discover import Node
 from .model import Child, Page, Root, Section, label, slug

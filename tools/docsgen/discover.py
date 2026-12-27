@@ -17,12 +17,11 @@ and the subpackage is part of the parent's page. ``nu.core`` re-exports
 **A package with no subjects of its own and no page-worthy descendant is not a
 page.** There is nothing on it to document. A package with no subjects but with
 descendants that have some becomes a folder landing page: its docstring over a
-table of what is under it. That is what ``nu.domains`` and
-``nu.inspect.core`` are.
+table of what is under it. That is what ``nu.domains`` is.
 
 Below the distribution's ``ref`` folder the docs path mirrors the module path,
 so ``nu.core.flows`` is ``nu/reference/core/flows`` and ``nustd.kv`` is
-``nustd/reference/kv``. The ten fabric pages fall out of that on their own,
+``nustd/reference/kv``. The fabric pages fall out of that on their own,
 and :func:`check_fabrics` asserts it rather than trusting it.
 """
 
@@ -37,7 +36,7 @@ from pathlib import Path
 from types import ModuleType
 from typing import Any
 
-from nu.inspect import (
+from docsgen.inspect import (
     catalogue_calls,
     catalogue_forms,
     catalogue_interactions,

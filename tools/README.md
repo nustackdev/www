@@ -1,8 +1,8 @@
 # docsgen
 
 Generates the reference docs from the code: `nu/reference/`, `nustd/reference/`
-and `nuspace/reference/` from `nu.inspect`, and `nuverse/reference/` from the
-nuspace extension registry.
+and `nuspace/reference/` from the records `docsgen/inspect/` reads off it, and
+`nuverse/reference/` from the nuspace extension registry.
 
 The code is the source of truth for every fact on a reference page. Names,
 sorts, call forms, argument defaults, what an atom yields, its notes and its
@@ -28,8 +28,10 @@ tools/.venv/bin/python -m docsgen --tree
 ## Set it up
 
 ```bash
-cd tools && uv venv --python 3.12 && uv pip install -e .
+cd tools && uv venv --python 3.12 && uv pip install -e . --group dev
 ```
+
+Run the tests with `.venv/bin/python -m pytest`, from `tools/`.
 
 The packages are pinned to released versions in `pyproject.toml`, because
 the output is committed and regenerating is an explicit act tied to a version.
@@ -46,7 +48,7 @@ Each distribution lands in the `reference/` folder of its own docs section:
 `nucore` in `nu/reference/`, `nustd` in `nustd/reference/`, `nuspace` in
 `nuspace/reference/`. Below that the docs path mirrors the module path, so
 `nu.core.flows` is `nu/reference/core/flows` and `nustd.kv` is
-`nustd/reference/kv`. The ten fabric pages fall out of that on their own, and
+`nustd/reference/kv`. The fabric pages fall out of that on their own, and
 `check_fabrics` refuses to generate the day one of them moves.
 
 Page or section is derived, not decided:
@@ -60,7 +62,7 @@ Page or section is derived, not decided:
 - **A package with no subjects and no documented descendant is not a page.**
   There is nothing on it to document. With descendants it becomes a landing
   page: its docstring over a table of what is under it, which is what
-  `nu.domains`, `nu.std` and `nu.inspect.core` are.
+  `nu.domains` is.
 
 A page is one file, or a folder. Past `SPLIT` lines (600) with more than one
 section, or as soon as another page nests under it, it becomes `<slug>/index.md`
@@ -89,8 +91,8 @@ Two things it deliberately never writes:
   including the one per page folder. Never list `"index"` in a `pages` array:
   fumadocs then renders the index as a duplicate child instead of making the
   folder itself link to it.
-- **The ten fabric URLs.** The fabric table on `docs/content/nu/index.mdx`
-  links each fabric's page by hand (`nu.mem` plus nine in `nustd`), so their
+- **The fabric URLs.** The fabric table on `docs/content/nu/index.mdx`
+  links each fabric's page by hand (`nu.mem` plus those in `nustd`), so their
   paths are asserted rather than assumed.
 
 When a module appears or a section is renamed, fumadocs hides any page its
@@ -121,11 +123,19 @@ Nothing on a page is invented by the renderer. Where a record is thin the page
 says `Undocumented: ...` and stops. The fix is a docstring in `nu`, never prose
 in this tool.
 
+## The inspector
+
+`docsgen/inspect/` reads a nu subject into a record: what the code says plus
+what its docstring says. It used to ship in the kernel as `nu.inspect`. The
+definition of the nu docstring format is the docstring of its `__init__.py`,
+and its tests are in `tests/test_inspect/`.
+
 ## Layout
 
 | File | What |
 | --- | --- |
 | `docsgen/pages.py` | the decisions: the distributions, the extensions, the skip list, the fabric modules, the split threshold |
+| `docsgen/inspect/` | code and docstrings to records, and the docstring format |
 | `docsgen/discover.py` | walks the distributions, derives the page tree |
 | `docsgen/collect.py` | runs the six catalogues, groups subjects into sections |
 | `docsgen/model.py` | `Page`, `Section`, `Root` |

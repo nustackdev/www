@@ -22,8 +22,8 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from nu.inspect import BuilderRecord, CallRecord, InteractionRecord
-from nu.inspect.core.contract import call_form, render_args
+from docsgen.inspect import BuilderRecord, CallRecord, InteractionRecord
+from docsgen.inspect.core.contract import call_form, render_args
 
 from .model import Page, Root, Section
 from .pages import SPLIT
