@@ -1,4 +1,4 @@
-// The interaction-model section, copied in from the spec repo rather than
+// The interaction-model section, copied in from the models repo rather than
 // kept in git: content/interaction-model is written whole by this script and
 // ignored by git. The spec is plain markdown that reads well on GitHub, so on
 // the way in it gets what fumadocs needs and nothing else:
@@ -12,7 +12,7 @@
 // safe and nothing is escaped.
 //
 // Runs before `dev` and `build`. SPEC_DIR=<path> reads another checkout
-// (CI checks the repo out next to www). `--watch` skips the first sync and
+// (CI checks the models repo out inside www). `--watch` skips the first sync and
 // re-syncs on every change; `dev` runs it next to the dev server.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, watch, writeFileSync } from 'node:fs';
@@ -20,7 +20,7 @@ import { dirname, join, posix, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DOCS = join(dirname(fileURLToPath(import.meta.url)), '..');
-const SPEC = resolve(process.env.SPEC_DIR ?? join(DOCS, '..', '..', 'interaction-model'));
+const SPEC = resolve(process.env.SPEC_DIR ?? join(DOCS, '..', '..', 'models', 'interaction-model'));
 const OUT = join(DOCS, 'content', 'interaction-model');
 const URL = '/docs/interaction-model';
 
@@ -36,7 +36,7 @@ const INDEX_DESCRIPTION =
   'A programming model where every resource is a Ref and Interactions are first-class, so you compose logic across systems.';
 
 if (!existsSync(join(SPEC, 'README.md'))) {
-  console.error(`sync-spec: no spec at ${SPEC}. Clone nustackdev/interaction-model next to www, or set SPEC_DIR.`);
+  console.error(`sync-spec: no spec at ${SPEC}. Clone nustackdev/models next to www, or set SPEC_DIR.`);
   process.exit(1);
 }
 

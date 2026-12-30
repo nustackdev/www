@@ -30,12 +30,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # The interaction-model docs section is copied in from the spec repo
+      # The interaction-model docs section is copied in from the models repo
       # at build time (docs/scripts/sync-spec.mjs).
       - uses: actions/checkout@v4
         with:
-          repository: nustackdev/interaction-model
-          path: .spec/interaction-model
+          repository: nustackdev/models
+          path: .spec/models
 
       - uses: pnpm/action-setup@v4
 
@@ -51,7 +51,7 @@ jobs:
       - name: build apps + compose site
         run: pnpm build
         env:
-          SPEC_DIR: ${{ github.workspace }}/.spec/interaction-model
+          SPEC_DIR: ${{ github.workspace }}/.spec/models/interaction-model
 
       - uses: actions/configure-pages@v5
 

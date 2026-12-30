@@ -21,7 +21,7 @@ const LAYERS: Layer[] = [
     role: 'The theory',
     name: 'interaction-model',
     line: 'A programming model where every resource is a Ref and Interactions are first-class, so you compose logic across systems.',
-    repo: `${GH}/interaction-model`,
+    repo: `${GH}/models/tree/main/interaction-model`,
   },
   { role: 'The primitive', name: 'nu', line: 'The interaction model, implemented in Python.', repo: `${GH}/nu` },
   {
