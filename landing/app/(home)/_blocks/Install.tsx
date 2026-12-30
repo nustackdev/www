@@ -80,20 +80,20 @@ const TOOLS: Agent[] = [
   },
 ];
 
-/* Every command is from nuskills/README.md or the nuspace README. */
+/* Every command is from skills/README.md or the nuspace README. */
 const AGENTS: Agent[] = [
   {
     id: 'claude',
     name: 'Claude Code',
     icon: <Asterisk aria-hidden />,
     steps: [
-      { label: 'Add the marketplace', cmd: ['claude plugin marketplace add nustackdev/nuskills'] },
+      { label: 'Add the marketplace', cmd: ['claude plugin marketplace add nustackdev/skills'] },
       {
         label: 'Install the plugin',
-        cmd: ['claude plugin install nuskills@nustack'],
+        cmd: ['claude plugin install skills@nustack'],
         note: (
           <>
-            Adds <code>/nuskills:nu</code> and <code>/nuskills:nuspace</code>.
+            Adds <code>/skills:nu</code> and <code>/skills:nuspace</code>.
           </>
         ),
       },
@@ -105,14 +105,14 @@ const AGENTS: Agent[] = [
     name: 'Codex',
     icon: <SquareTerminal aria-hidden />,
     steps: [
-      { label: 'Add the marketplace', cmd: ['codex plugin marketplace add nustackdev/nuskills'] },
+      { label: 'Add the marketplace', cmd: ['codex plugin marketplace add nustackdev/skills'] },
       {
         label: 'Install the plugin',
         cmd: ['/plugins'],
         inSession: true,
         note: (
           <>
-            Run it in a session and pick <code>nuskills</code>.
+            Run it in a session and pick <code>skills</code>.
           </>
         ),
       },
@@ -124,10 +124,10 @@ const AGENTS: Agent[] = [
     name: 'Other agents',
     icon: <Waypoints aria-hidden />,
     steps: [
-      { label: 'Get the skills', cmd: ['git clone https://github.com/nustackdev/nuskills'] },
+      { label: 'Get the skills', cmd: ['git clone https://github.com/nustackdev/skills'] },
       {
         label: 'Copy them in',
-        cmd: ['mkdir -p ~/.agents/skills', 'cp -r nuskills/skills/nu nuskills/skills/nuspace ~/.agents/skills/'],
+        cmd: ['mkdir -p ~/.agents/skills', 'cp -r skills/skills/nu skills/skills/nuspace ~/.agents/skills/'],
         note: (
           <>
             Or into a repo&apos;s <code>.agents/skills</code> for one project.
